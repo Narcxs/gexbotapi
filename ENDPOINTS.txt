@@ -1,0 +1,49 @@
+=========================================
+      GUIDE DES ENDPOINTS API TUNNEL
+=========================================
+
+Base URL : http://VOTRE_IP_SERVEUR:3000
+
+IMPORTANT :
+- Chaque client doit ajouter ?token=VOTRE_TOKEN à la fin de l'URL.
+- Le premier usage d'un token verrouille l'accès à l'IP du client.
+
+-----------------------------------------
+1. DONNÉES CLASSIC (AGGRÉGATION)
+-----------------------------------------
+
+Format : /api/classic/{ticker}/{period}
+
+Exemples :
+- ES Full : http://VOTRE_IP_SERVEUR:3000/api/classic/es/full?token=XXX
+- ES Zero : http://VOTRE_IP_SERVEUR:3000/api/classic/es/zero?token=XXX
+- ES One  : http://VOTRE_IP_SERVEUR:3000/api/classic/es/one?token=XXX
+
+- NQ Full : http://VOTRE_IP_SERVEUR:3000/api/classic/nq/full?token=XXX
+- NQ Zero : http://VOTRE_IP_SERVEUR:3000/api/classic/nq/zero?token=XXX
+- NQ One  : http://VOTRE_IP_SERVEUR:3000/api/classic/nq/one?token=XXX
+
+-----------------------------------------
+2. DONNÉES STATE (GREEKS)
+-----------------------------------------
+
+Format : /api/state/{greek}/{ticker}
+
+Exemples :
+- ES Delta Zero : http://VOTRE_IP_SERVEUR:3000/api/state/delta_zero/es?token=XXX
+- ES Gamma Zero : http://VOTRE_IP_SERVEUR:3000/api/state/gamma_zero/es?token=XXX
+- ES Delta One  : http://VOTRE_IP_SERVEUR:3000/api/state/delta_one/es?token=XXX
+- ES Gamma One  : http://VOTRE_IP_SERVEUR:3000/api/state/gamma_one/es?token=XXX
+
+- NQ Delta Zero : http://VOTRE_IP_SERVEUR:3000/api/state/delta_zero/nq?token=XXX
+- NQ Gamma Zero : http://VOTRE_IP_SERVEUR:3000/api/state/gamma_zero/nq?token=XXX
+- NQ Delta One  : http://VOTRE_IP_SERVEUR:3000/api/state/delta_one/nq?token=XXX
+- NQ Gamma One  : http://VOTRE_IP_SERVEUR:3000/api/state/gamma_one/nq?token=XXX
+
+-----------------------------------------
+STATUTS DE RÉPONSE
+-----------------------------------------
+200 OK          : Succès, les données sont renvoyées.
+401 Unauthorized: Token manquant ou non autorisé dans config.js.
+403 Forbidden   : Ce token est verrouillé sur une AUTRE adresse IP.
+404 Not Found   : Données non encore fetchées ou URL incorrecte.
