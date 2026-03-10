@@ -6,7 +6,6 @@ const config = require('./config');
 const { startAutoFetch } = require('./fetcher');
 
 const app = express();
-const LOCK_FILE = path.join(__dirname, 'token_locks.json');
 
 // --- LOG DES REQUÊTES ---
 app.use((req, res, next) => {
@@ -14,34 +13,14 @@ app.use((req, res, next) => {
     next();
 });
 
-// --- GESTION DU VERROUILLAGE IP ---
-let tokenLocks = {};
-if (fsSync.existsSync(LOCK_FILE)) {
-    try {
-        tokenLocks = JSON.parse(fsSync.readFileSync(LOCK_FILE, 'utf8'));
-    } catch (e) {
-        tokenLocks = {};
-    }
-}
-
 const authMiddleware = async (req, res, next) => {
     const token = req.query.token;
-    let clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
-    if (clientIp.includes('::ffff:')) clientIp = clientIp.split(':').reverse()[0];
 
     if (!token || !config.ALLOWED_TOKENS.includes(token)) {
-        console.warn(`[🛑] Accès refusé : Token '${token}' inconnu.`);
+        console.warn(`[🛑] Accès refusé : Token '${token}' inconnu ou manquant.`);
         return res.status(401).json({ error: 'Token inconnu ou non autorisé.' });
     }
 
-    if (!tokenLocks[token]) {
-        tokenLocks[token] = clientIp;
-        await fs.writeFile(LOCK_FILE, JSON.stringify(tokenLocks, null, 2));
-        console.log(`[🔐 LOCK] Token '${token}' -> IP: ${clientIp}`);
-    } else if (tokenLocks[token] !== clientIp) {
-        console.warn(`[🛑] Accès refusé : Token '${token}' est déjà utilisé par ${tokenLocks[token]}`);
-        return res.status(403).json({ error: 'Token déjà utilisé par une autre IP.' });
-    }
     next();
 };
 

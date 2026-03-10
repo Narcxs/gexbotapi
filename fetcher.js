@@ -55,6 +55,7 @@ async function startAutoFetch() {
         });
 
         await Promise.all(tasks);
+        console.log(`[${new Date().toLocaleTimeString()}] ✅ Mise à jour des données terminée.`);
     }, config.FETCH_INTERVAL);
 }
 

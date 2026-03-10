@@ -19,6 +19,8 @@ Tous les endpoints (sauf `/ping`) nécessitent un paramètre `?token=VOTRE_TOKEN
   - `:ticker` : `ES` (S&P 500) ou `NQ` (Nasdaq).
   - `:period` : `full`, `zero`, ou `one`.
 - **Exemple :** `http://VOTRE_IP:3000/api/classic/ES/zero?token=xg5syRj5qxUTEywb`
+http://VOTRE_IP:3000/api/{subscription}/{ES/NQ}/{AGGRAGATION_PERIOD}?token=xg5syRj5qxUTEywb
+
 
 ### 3. Données "State" (Greeks)
 - **URL :** `GET /api/state/:greek/:ticker?token=...`
